@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message Sender</title>
+
+<style>
+body{
+font-family:Arial;
+background:#4e73df;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:20px;
+width:90%;
+max-width:400px;
+border-radius:10px;
+text-align:center;
+}
+
+select,input,textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+textarea{height:90px;}
+
+button{
+width:100%;
+padding:12px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.footer{
+margin-top:10px;
+font-size:14px;
+color:gray;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+<h2>Send Message</h2>
+
+<textarea id="msg" placeholder="Type your message"></textarea>
+
+<select id="app" onchange="showInputBox()">
+<option value="">Select App</option>
+<option value="whatsapp">WhatsApp</option>
+<option value="instagram">Instagram</option>
+<option value="messenger">Messenger</option>
+<option value="snapchat">Snapchat</option>
+<option value="imo">IMO</option>
+</select>
+
+<input type="text" id="inputBox" placeholder="Enter number or ID" style="display:none;">
+
+<button onclick="sendMsg()">Send Message</button>
+
+<div class="footer">Made by Ebad Raza</div>
+</div>
+
+<script>
+function showInputBox(){
+let app=document.getElementById("app").value;
+let input=document.getElementById("inputBox");
+
+if(app==="whatsapp"){
+input.placeholder="Enter WhatsApp Number";
+input.type="number";
+input.style.display="block";
+}else if(app){
+input.placeholder="Enter User ID / Username";
+input.type="text";
+input.style.display="block";
+}else{
+input.style.display="none";
+}
+}
+
+function sendMsg(){
+let msg=document.getElementById("msg").value;
+let app=document.getElementById("app").value;
+let input=document.getElementById("inputBox").value;
+
+if(!msg || !app || !input){
+alert("Fill all fields");
+return;
+}
+
+let text=encodeURIComponent(msg);
+let url="";
+
+if(app==="whatsapp"){
+url="https://api.whatsapp.com/send?phone="+input+"&text="+text;
+}else if(app==="instagram"){
+url="https://www.instagram.com/direct/t/"+input;
+}else if(app==="messenger"){
+url="https://m.me/"+input;
+}else if(app==="snapchat"){
+url="https://www.snapchat.com/add/"+input;
+}else if(app==="imo"){
+url="https://imo.im/"+input;
+}
+
+window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
